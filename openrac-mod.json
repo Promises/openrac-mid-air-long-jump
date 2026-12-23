@@ -2,16 +2,32 @@
   "format": 2,
   "id": "mid-air-long-jump",
   "name": "Mid-Air Long Jump",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "author": "Henning Berge",
-  "description": "Ratchet & Clank's Thruster-Pack long jump in mid-air, back in Going Commando: with the Thruster-Pack on, hold R1 (or R2) and press X during a jump, a double jump or a fall, and Ratchet thrusts forward in the long jump, as in the first game. The game's own move does the rest: its speed (halved when high up), its height, its flames and its landing. Ratchet & Clank's own rules: from a double jump at any time, from a single jump after its first moments, from a fall before the jump's peak or high above the ground. The Heli-Pack, the Hydro-Pack, the Thruster-Pack's hover and the Charge Boots are as they were. A gameplay mod: in multiplayer, everyone needs it.",
+  "description": "The first Ratchet & Clank's Thruster-Pack long jump in mid-air, back in Going Commando. With the Thruster-Pack on, hold R1 (or R2) and press X during a jump, a double jump or a fall, and Ratchet thrusts forward. It follows the first game's own rules: from a double jump at any time, from a jump after its first moments, and from a fall before the jump's peak or high above the ground. From high up the jump goes at half speed. The move itself is Going Commando's own: its speed, height, flames and landing. The hover, the glide, the long and high jumps on the ground, the Heli-Pack and the Hydro-Pack are unchanged. A gameplay mod: in multiplayer, every player needs it.",
   "license": "MIT",
+  "homepage": "https://github.com/Promises/openrac-mid-air-long-jump",
   "api": "1.41",
-  "games": { "rac2": ["ntsc", "pal", "ntsc2"] },
-  "hooks": ["rac2.player.update"],
+  "games": {
+    "rac2": [
+      "ntsc",
+      "pal",
+      "ntsc2"
+    ]
+  },
+  "hooks": [
+    "rac2.player.update"
+  ],
   "settings": [
-    { "key": "enabled", "name": "Mid-air long jump", "type": "bool", "default": true,
-      "games": ["rac2"],
-      "description": "Thruster-Pack on: hold R1 (or R2) and press X in the air for the long jump. Off: the game as it was." }
+    {
+      "key": "enabled",
+      "name": "Mid-air long jump",
+      "type": "bool",
+      "default": true,
+      "games": [
+        "rac2"
+      ],
+      "description": "Thruster-Pack on: hold R1 (or R2) and press X in the air for the long jump. Off: the game as it was."
+    }
   ]
 }

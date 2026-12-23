@@ -1,9 +1,9 @@
 {
-  "about": "The OpenRAC mod SDK this mod builds against, pinned by its commit: tools/fetch_sdk.py fetches that commit's sdk/ folder into .sdk/openrac-mod-sdk-<version>/, where CMakeLists.txt finds it. No SDK release has the three rac2 quick select hook points yet (OpenRAC pull request #1380), so this is OpenRAC's develop commit 48d084073, where they are merged (mod interface 1.43, past sdk-v1.42.4): 'version' only names the folder. To the first sdk-v release that has them (python3 tools/fetch_sdk.py --update) once there is one.",
-  "version": "1.43.0",
+  "about": "The OpenRAC mod SDK this mod builds against: the release tag sdk-v<version>, pinned by its commit. tools/fetch_sdk.py fetches its sdk/ folder from the first address that has it into .sdk/; --update pins a newer release (commit sdk.lock then).",
+  "version": "1.42.5",
   "git": [
     "https://git.openrac.dev/OpenRAC/OpenRAC.git",
     "https://github.com/OpenRAC/OpenRAC.git"
   ],
-  "commit": "48d0840738de088c808c5c77f6d9bc5cb2c2890e"
+  "commit": "136cfa544ec739c1138a1095a5f228d0b9a91995"
 }

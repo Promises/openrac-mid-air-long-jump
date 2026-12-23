@@ -6,7 +6,7 @@
 #   cmake --build build
 #   python3 .sdk/openrac-mod-sdk-*/tools/package_mod.py build/package/mid_air_long_jump   # dist/mid-air-long-jump-<version>-<platform>.zip
 #
-# Push a tag v0.1.0 and the workflow (.github/workflows/build.yml) publishes the release the
+# Push a tag v1.0.0 and the workflow (.github/workflows/build.yml) publishes the release the
 # launcher installs from.
 cmake_minimum_required(VERSION 3.20)
 project(mid_air_long_jump LANGUAGES C CXX)
