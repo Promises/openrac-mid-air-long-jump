@@ -27,7 +27,7 @@ void read_settings(openrac::Mod& mod) {
     g_rac2.set_enabled(mod.setting<bool>("enabled"));
     g_rac3.set_enabled(mod.setting<bool>("enabled"));
     if (mod.game() == "rac3") {
-        g_rac3.set_rac2_numbers(mod.setting<bool>("rac2_numbers"));
+        g_rac3.set_half_speed(mod.setting<bool>("half_speed"));
     }
 }
 

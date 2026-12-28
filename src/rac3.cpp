@@ -8,9 +8,8 @@
 //
 // Before the hero's whole update (rac3.player.update) the mod checks the rules and starts the
 // state through the game's own change of state (rac3.player.enter_move_state, the loaded level's
-// copy). Two numbers are Ratchet & Clank's and Going Commando's, not Up Your Arsenal's own, whose
-// setup does neither: the forward speed is halved when he is more than 1.4 above the ground, and
-// from the air he takes off later (8 ticks, as on the ground plus 3).
+// copy). One number is Ratchet & Clank's and Going Commando's, not Up Your Arsenal's own, whose
+// setup has none: the forward speed is halved when he is more than 1.4 above the ground (a setting).
 #include "rac3.hpp"
 
 #include <cstdio>
@@ -40,7 +39,6 @@ constexpr std::uint32_t kHeroPastApex = 0x46E;       // u8: past the jump's peak
 constexpr std::uint32_t kHeroSlot3Status = 0x1314;   // s32: 2 when the back slot holds an item
 constexpr std::uint32_t kHeroSlot3Item = 0x1318;     // s32: its item (3 the Thruster-Pack)
 constexpr std::uint32_t kHeroForward = 0x424;        // f32: the long jump's forward speed a tick
-constexpr std::uint32_t kHeroTakeOff = 0x47C;        // s32: ticks before the push off
 constexpr std::uint32_t kHeroState = 0x25C4;         // s32
 constexpr std::uint32_t kHeroPackOff = 0x2884;       // s16: every pack move blocked
 constexpr std::uint32_t kHeroThrusterBlock = 0x1E4;  // s16: the long jump blocked
@@ -118,19 +116,15 @@ void MidAirLongJump::before_tick() {
     if (enter(static_cast<int>(kLongJump), 1) == 0 || m.read<std::uint32_t>(kHero + kHeroState) != kLongJump) {
         return;
     }
-    // Ratchet & Clank's and Going Commando's: half the speed high up, and a later push off (the
-    // setting "Going Commando's numbers"; off, Up Your Arsenal's own setup stands).
-    const bool high = m_rac2_numbers && ground > 1.4f;
+    // Ratchet & Clank's and Going Commando's: half the speed high up (the setting "Half speed from
+    // high up"; off, Up Your Arsenal's own speed stands).
+    const bool high = m_half_speed && ground > 1.4f;
     if (high) {
         m.write<float>(kHero + kHeroForward, m.read<float>(kHero + kHeroForward) * 0.5f);
     }
-    if (m_rac2_numbers) {
-        m.write<std::int32_t>(kHero + kHeroTakeOff, ticks(8));
-    }
     char line[200];
-    std::snprintf(line, sizeof line, "long jump from state 0x%X at tick %d, %.2f above the ground%s%s",
-                  static_cast<unsigned>(state), static_cast<int>(timer), ground, high ? " (half speed)" : "",
-                  m_rac2_numbers ? "" : " (Up Your Arsenal's numbers)");
+    std::snprintf(line, sizeof line, "long jump from state 0x%X at tick %d, %.2f above the ground%s",
+                  static_cast<unsigned>(state), static_cast<int>(timer), ground, high ? " (half speed)" : "");
     m_mod->info(std::string("Mid-Air Long Jump: ") + line);
 }
 

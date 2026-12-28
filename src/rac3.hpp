@@ -15,8 +15,8 @@ public:
     // `pal`: the PAL disc, else NTSC-U.
     void connect(openrac::Mod& mod, bool pal);
     void set_enabled(bool on) { m_enabled = on; }
-    // Going Commando's numbers (half speed high up, the later take-off), or Up Your Arsenal's own.
-    void set_rac2_numbers(bool on) { m_rac2_numbers = on; }
+    // Half speed more than 1.4 above the ground, as in the first two games, or Up Your Arsenal's own.
+    void set_half_speed(bool on) { m_half_speed = on; }
     // Before the hero's whole update each tick (rac3.player.update).
     void before_tick();
 
@@ -29,7 +29,7 @@ private:
     openrac::Mod* m_mod = nullptr;
     bool m_pal = false;
     bool m_enabled = true;
-    bool m_rac2_numbers = true;
+    bool m_half_speed = true;
     std::uint32_t m_pressed[kHistory] = {};
     int m_at = 0;
 };
