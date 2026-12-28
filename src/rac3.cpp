@@ -10,7 +10,7 @@
 // state through the game's own change of state (rac3.player.enter_move_state, the loaded level's
 // copy). Two numbers are Ratchet & Clank's and Going Commando's, not Up Your Arsenal's own, whose
 // setup does neither: the forward speed is halved when he is more than 1.4 above the ground, and
-// from the air he takes off later (8 ticks at 60 a second, as on the ground plus 3).
+// from the air he takes off later (8 ticks, as on the ground plus 3).
 #include "rac3.hpp"
 
 #include <cstdio>
@@ -56,7 +56,10 @@ void MidAirLongJump::connect(openrac::Mod& mod, bool pal) {
     m_pal = pal;
 }
 
-int MidAirLongJump::ticks(int ntsc) const { return m_pal ? (ntsc * 5 + 3) / 6 : ntsc; }
+// The port runs both discs' hero code at 60 ticks a second (port/game/rac3-pal/hostgen.json,
+// tick_rate; measured: the long jump's forward speed is 0.1917 a tick on PAL too), so the first
+// game's tick counts stand as they are on both.
+int MidAirLongJump::ticks(int ntsc) const { return ntsc; }
 
 bool MidAirLongJump::pressed_within(std::uint32_t mask, int frames, int* age) const {
     for (int ago = 0; ago < frames && ago < kHistory; ++ago) {

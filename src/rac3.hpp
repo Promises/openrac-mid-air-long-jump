@@ -12,7 +12,7 @@ namespace rac3 OPENRAC_MOD_HIDDEN {
 
 class MidAirLongJump {
 public:
-    // `pal`: the PAL disc (50 ticks a second), else NTSC-U (60).
+    // `pal`: the PAL disc, else NTSC-U.
     void connect(openrac::Mod& mod, bool pal);
     void set_enabled(bool on) { m_enabled = on; }
     // Going Commando's numbers (half speed high up, the later take-off), or Up Your Arsenal's own.
