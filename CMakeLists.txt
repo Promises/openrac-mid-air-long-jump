@@ -28,5 +28,5 @@ if(NOT OpenRACMod_DIR)
 endif()
 find_package(OpenRACMod 1.41 REQUIRED)
 
-openrac_add_mod(mid_air_long_jump MANIFEST openrac-mod.json SOURCES src/mod.cpp src/rac2.cpp)
+openrac_add_mod(mid_air_long_jump MANIFEST openrac-mod.json SOURCES src/mod.cpp src/rac2.cpp src/rac3.cpp)
 target_compile_features(mid_air_long_jump PRIVATE cxx_std_17)

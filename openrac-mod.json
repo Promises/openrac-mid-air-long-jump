@@ -2,7 +2,7 @@
   "format": 2,
   "id": "mid-air-long-jump",
   "name": "Mid-Air Long Jump",
-  "version": "1.0.0",
+  "version": "1.1.0-test.1",
   "author": "Henning Berge",
   "description": "The first Ratchet & Clank's Thruster-Pack long jump in mid-air, back in Going Commando. With the Thruster-Pack on, hold R1 (or R2) and press X during a jump, a double jump or a fall, and Ratchet thrusts forward. It follows the first game's own rules: from a double jump at any time, from a jump after its first moments, and from a fall before the jump's peak or high above the ground. From high up the jump goes at half speed. The move itself is Going Commando's own: its speed, height, flames and landing. The hover, the glide, the long and high jumps on the ground, the Heli-Pack and the Hydro-Pack are unchanged. A gameplay mod: in multiplayer, every player needs it.",
   "license": "MIT",
@@ -13,10 +13,16 @@
       "ntsc",
       "pal",
       "ntsc2"
+    ],
+    "rac3": [
+      "pal",
+      "ntsc"
     ]
   },
   "hooks": [
-    "rac2.player.update"
+    "rac2.player.update",
+    "rac3.player.update",
+    "rac3.player.enter_move_state"
   ],
   "settings": [
     {
@@ -25,7 +31,8 @@
       "type": "bool",
       "default": true,
       "games": [
-        "rac2"
+        "rac2",
+        "rac3"
       ],
       "description": "Thruster-Pack on: hold R1 (or R2) and press X in the air for the long jump. Off: the game as it was."
     }
