@@ -1,14 +1,15 @@
 # Mid-Air Long Jump
 
-An OpenRAC native mod for Ratchet & Clank: Going Commando. It brings back the first game's
-Thruster-Pack long jump in mid-air. With the Thruster-Pack on, hold R1 (or R2) and press X during
+An OpenRAC native mod for Ratchet & Clank: Going Commando and (since 1.1.0) Up Your Arsenal. It
+brings back the first game's Thruster-Pack long jump in mid-air. With the Thruster-Pack on, hold R1 (or R2) and press X during
 a jump, a double jump or a fall, and Ratchet thrusts forward, as in Ratchet & Clank.
 
 Requested in the OpenRAC Discord.
 
 ## How to use it
 
-- Equip the **Thruster-Pack**.
+- Equip the **Thruster-Pack**. In Up Your Arsenal: on the pause menu's **GADGETS** page (a new
+  game starts with the Heli-Pack).
 - In the air, **hold R1 (or R2) and press X**.
   - From a jump: after its first moments (9 frames).
   - From a double jump: at any time.
@@ -53,11 +54,26 @@ Measured with the same input in both games:
   about 0.45 above the take-off point. In the first game he peaks about 0.5 above it. This comes
   from Going Commando's own code for the move, which the mod does not change.
 
+## Up Your Arsenal
+
+Up Your Arsenal keeps the move too (its state 0x10), with one entry from the air: R1 in a jump's
+first 2 ticks (3 on NTSC-U), and none from a fall or a double jump. The mod adds the first game's
+rules there on two hook points: `rac3.player.update` (before the hero's whole update) and
+`rac3.player.enter_move_state` (the game's own change of state, the loaded level's copy). Up Your
+Arsenal's setup never halves the speed high up; the setting "Half speed from high up" does, as the
+first two games do. The port runs both discs at 60 ticks a second, so the first game's tick counts
+stand as they are.
+
+It needs an OpenRAC with those two hook points (<OPENRAC VERSION PLACEHOLDER>). On an older
+OpenRAC the mod does not load in Up Your Arsenal: the log says it needs
+`rac3.player.enter_move_state`, and the game plays as without it. Going Commando is not affected.
+
 ## Settings
 
 | Setting | Default | What it does |
 |---|---|---|
 | Mid-air long jump | On | Off: the game as it was. |
+| Half speed from high up (Up Your Arsenal) | On | On: half speed more than 1.4 above the ground, as in the first two games. Off: Up Your Arsenal's own speed at any height. |
 
 ## Requirements
 
