@@ -26,6 +26,9 @@ mid_air_long_jump::rac3::MidAirLongJump g_rac3;
 void read_settings(openrac::Mod& mod) {
     g_rac2.set_enabled(mod.setting<bool>("enabled"));
     g_rac3.set_enabled(mod.setting<bool>("enabled"));
+    if (mod.game() == "rac3") {
+        g_rac3.set_rac2_numbers(mod.setting<bool>("rac2_numbers"));
+    }
 }
 
 void load_rac3(openrac::Mod& mod) {

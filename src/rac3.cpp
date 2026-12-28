@@ -115,15 +115,19 @@ void MidAirLongJump::before_tick() {
     if (enter(static_cast<int>(kLongJump), 1) == 0 || m.read<std::uint32_t>(kHero + kHeroState) != kLongJump) {
         return;
     }
-    // Ratchet & Clank's and Going Commando's: half the speed high up, and a later push off.
-    const bool high = ground > 1.4f;
+    // Ratchet & Clank's and Going Commando's: half the speed high up, and a later push off (the
+    // setting "Going Commando's numbers"; off, Up Your Arsenal's own setup stands).
+    const bool high = m_rac2_numbers && ground > 1.4f;
     if (high) {
         m.write<float>(kHero + kHeroForward, m.read<float>(kHero + kHeroForward) * 0.5f);
     }
-    m.write<std::int32_t>(kHero + kHeroTakeOff, ticks(8));
+    if (m_rac2_numbers) {
+        m.write<std::int32_t>(kHero + kHeroTakeOff, ticks(8));
+    }
     char line[200];
-    std::snprintf(line, sizeof line, "long jump from state 0x%X at tick %d, %.2f above the ground%s",
-                  static_cast<unsigned>(state), static_cast<int>(timer), ground, high ? " (half speed)" : "");
+    std::snprintf(line, sizeof line, "long jump from state 0x%X at tick %d, %.2f above the ground%s%s",
+                  static_cast<unsigned>(state), static_cast<int>(timer), ground, high ? " (half speed)" : "",
+                  m_rac2_numbers ? "" : " (Up Your Arsenal's numbers)");
     m_mod->info(std::string("Mid-Air Long Jump: ") + line);
 }
 

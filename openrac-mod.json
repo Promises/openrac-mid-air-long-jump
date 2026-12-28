@@ -35,6 +35,16 @@
         "rac3"
       ],
       "description": "Thruster-Pack on: hold R1 (or R2) and press X in the air for the long jump. Off: the game as it was."
+    },
+    {
+      "key": "rac2_numbers",
+      "name": "Going Commando's numbers",
+      "type": "bool",
+      "default": true,
+      "games": [
+        "rac3"
+      ],
+      "description": "On: as in Ratchet & Clank and Going Commando, the jump goes at half speed when Ratchet is more than 1.4 above the ground, and takes off later from the air. Off: Up Your Arsenal's own long jump, which does neither."
     }
   ]
 }

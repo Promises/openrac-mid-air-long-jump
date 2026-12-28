@@ -15,6 +15,8 @@ public:
     // `pal`: the PAL disc (50 ticks a second), else NTSC-U (60).
     void connect(openrac::Mod& mod, bool pal);
     void set_enabled(bool on) { m_enabled = on; }
+    // Going Commando's numbers (half speed high up, the later take-off), or Up Your Arsenal's own.
+    void set_rac2_numbers(bool on) { m_rac2_numbers = on; }
     // Before the hero's whole update each tick (rac3.player.update).
     void before_tick();
 
@@ -27,6 +29,7 @@ private:
     openrac::Mod* m_mod = nullptr;
     bool m_pal = false;
     bool m_enabled = true;
+    bool m_rac2_numbers = true;
     std::uint32_t m_pressed[kHistory] = {};
     int m_at = 0;
 };
