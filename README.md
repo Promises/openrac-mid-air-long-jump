@@ -64,7 +64,7 @@ Arsenal's setup never halves the speed high up; the setting "Half speed from hig
 first two games do. The port runs both discs at 60 ticks a second, so the first game's tick counts
 stand as they are.
 
-It needs an OpenRAC with those two hook points (<OPENRAC VERSION PLACEHOLDER>). On an older
+It needs an OpenRAC with those two hook points (any release after 1.2.0, or the development version 1.2.1-dev.1048941 or newer). On an older
 OpenRAC the mod does not load in Up Your Arsenal: the log says it needs
 `rac3.player.enter_move_state`, and the game plays as without it. Going Commando is not affected.
 

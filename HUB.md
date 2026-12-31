@@ -44,7 +44,8 @@ instead of 0.5), which comes from each game's own code for the move.
   and PAL are supported but not run yet: their addresses come from the decompilation.
 - **Up Your Arsenal:** tested on PAL and NTSC-U on Veldin and Florana.
   - It needs an OpenRAC with the hook points `rac3.player.update` and
-    `rac3.player.enter_move_state` (<OPENRAC VERSION PLACEHOLDER>).
+    `rac3.player.enter_move_state` (any release after 1.2.0, or the
+    development version 1.2.1-dev.1048941 or newer).
   - On an older OpenRAC the mod does not load in Up Your Arsenal: the game's log says it needs
     those hook points, and the game plays as without it. Going Commando is not affected.
 

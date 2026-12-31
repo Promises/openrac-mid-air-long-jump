@@ -79,4 +79,4 @@ void load(openrac::Mod& mod) {
 
 }  // namespace
 
-OPENRAC_MOD_CPP("mid-air-long-jump", "1.1.0-test.1", load)
+OPENRAC_MOD_CPP("mid-air-long-jump", "1.1.0", load)
